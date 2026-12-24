@@ -1,0 +1,428 @@
+{
+ "schema_version": "1.0",
+ "screen": "The Website Is Watching You: DOM overlay",
+ "audience": "player",
+ "locale": "en",
+ "strings": [
+  {
+   "id": "gate.title",
+   "text": "The Website Is Watching You",
+   "task": "Decide whether to start",
+   "state": "gate ready",
+   "location": "Overlay.ts gate h1"
+  },
+  {
+   "id": "gate.intro",
+   "text": "An interactive room. Click and drag to look around; click things to use them. Best with headphones. Everything you do stays in this tab.",
+   "task": "Decide whether to start",
+   "state": "gate ready",
+   "location": "Overlay.ts gate p"
+  },
+  {
+   "id": "gate.enter",
+   "text": "Enter",
+   "task": "Start a session",
+   "state": "gate ready",
+   "location": "Overlay.ts gate button"
+  },
+  {
+   "id": "gate.resume",
+   "text": "Resume saved session",
+   "task": "Continue a saved session",
+   "state": "gate, save exists",
+   "location": "Overlay.ts gate button"
+  },
+  {
+   "id": "gate.privacy",
+   "text": "Privacy",
+   "task": "Check what is observed",
+   "state": "gate",
+   "location": "Overlay.ts gate text button"
+  },
+  {
+   "id": "gate.settings",
+   "text": "Settings",
+   "task": "Adjust comfort before starting",
+   "state": "gate",
+   "location": "Overlay.ts gate text button"
+  },
+  {
+   "id": "gate.loading",
+   "text": "Preparing the room\u2026",
+   "task": "Wait for the room to build",
+   "state": "gate loading",
+   "location": "App.ts setLoading"
+  },
+  {
+   "id": "room.hint",
+   "text": "Take a look around.",
+   "task": "Orient after entering",
+   "state": "room, new session",
+   "location": "App.ts / Endings.ts showHint"
+  },
+  {
+   "id": "room.menu.name",
+   "text": "Pause menu",
+   "task": "Open the pause menu",
+   "state": "room",
+   "location": "Overlay.ts menu button aria-label"
+  },
+  {
+   "id": "menu.title",
+   "text": "Paused",
+   "task": "Understand the paused state",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu h2"
+  },
+  {
+   "id": "menu.note",
+   "text": "The room waits while this menu is open.",
+   "task": "Understand the paused state",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu p"
+  },
+  {
+   "id": "menu.resume",
+   "text": "Resume",
+   "task": "Return to the room",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.settings",
+   "text": "Settings",
+   "task": "Adjust settings",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.privacy",
+   "text": "Privacy",
+   "task": "Check what is observed",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.save",
+   "text": "Save and leave",
+   "task": "Keep this session for later",
+   "state": "menu open, storage available",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.restart",
+   "text": "Restart",
+   "task": "Start over",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.reset",
+   "text": "Reset session data",
+   "task": "Remove stored data",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.exit",
+   "text": "Exit",
+   "task": "Leave the room",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.save.failed",
+   "text": "This browser is not allowing local storage, so the session could not be saved.",
+   "task": "Recover from a failed save",
+   "state": "menu open, save failed",
+   "location": "App.ts toast"
+  },
+  {
+   "id": "menu.reset.done",
+   "text": "Session data and settings were cleared.",
+   "task": "Confirm deletion",
+   "state": "after reset (screen reader only)",
+   "location": "App.ts announce"
+  },
+  {
+   "id": "settings.title",
+   "text": "Settings",
+   "task": "Adjust settings",
+   "state": "settings open",
+   "location": "Overlay.ts showSettings"
+  },
+  {
+   "id": "settings.sound",
+   "text": "Sound",
+   "task": "Find sound settings",
+   "state": "settings open",
+   "location": "Overlay.ts showSettings h3"
+  },
+  {
+   "id": "settings.volume",
+   "text": "Volume",
+   "task": "Set volume",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.mute",
+   "text": "Mute",
+   "task": "Mute sound",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.comfort",
+   "text": "Comfort",
+   "task": "Find comfort settings",
+   "state": "settings open",
+   "location": "Overlay.ts h3"
+  },
+  {
+   "id": "settings.rm",
+   "text": "Reduced motion",
+   "task": "Reduce motion",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.rm.help",
+   "text": "Faster camera moves, no sway, fewer moving effects.",
+   "task": "Reduce motion",
+   "state": "settings open",
+   "location": "Overlay.ts small"
+  },
+  {
+   "id": "settings.sudden",
+   "text": "Sudden events",
+   "task": "Avoid startles",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.sudden.help",
+   "text": "Off removes abrupt light and sound events.",
+   "task": "Avoid startles",
+   "state": "settings open",
+   "location": "Overlay.ts small"
+  },
+  {
+   "id": "settings.graphics",
+   "text": "Graphics",
+   "task": "Find graphics settings",
+   "state": "settings open",
+   "location": "Overlay.ts h3"
+  },
+  {
+   "id": "settings.quality",
+   "text": "Quality",
+   "task": "Fix stutter",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.quality.help",
+   "text": "Low targets 30 fps on phones.",
+   "task": "Fix stutter",
+   "state": "settings open",
+   "location": "Overlay.ts small"
+  },
+  {
+   "id": "settings.llm.section",
+   "text": "Optional local language model",
+   "task": "Find model settings",
+   "state": "settings open",
+   "location": "Overlay.ts h3"
+  },
+  {
+   "id": "settings.llm",
+   "text": "Vary messages with a local model",
+   "task": "Turn on the local model",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.llm.help",
+   "text": "Sends short in-room event summaries to a model on this machine only. See Privacy.",
+   "task": "Turn on the local model",
+   "state": "settings open",
+   "location": "Overlay.ts small"
+  },
+  {
+   "id": "settings.llm.endpoint",
+   "text": "Endpoint",
+   "task": "Point to a local model",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.llm.model",
+   "text": "Model",
+   "task": "Choose the model",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "panel.back",
+   "text": "Back",
+   "task": "Return to the menu",
+   "state": "panel open from menu",
+   "location": "Overlay.ts backButton"
+  },
+  {
+   "id": "panel.close",
+   "text": "Close",
+   "task": "Close the panel",
+   "state": "panel open from gate",
+   "location": "Overlay.ts backButton"
+  },
+  {
+   "id": "privacy.title",
+   "text": "Privacy",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "Overlay.ts PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.lead",
+   "text": "This is a work of fiction that happens entirely inside this browser tab.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.observes.h",
+   "text": "What the room observes",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.observes.1",
+   "text": "Only what you do inside the 3D room: which objects you click, inspect or move, where the in-room camera points, and the pointer position over the room.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.observes.2",
+   "text": "These events live in this tab's memory and are discarded when you close it or reset.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.never.h",
+   "text": "What it never touches",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.never.1",
+   "text": "No webcam, microphone, location, contacts or files. The site never asks for those permissions.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.never.2",
+   "text": "No browsing history, other tabs, cookies, fingerprinting or analytics. Nothing is sent to a server.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.never.3",
+   "text": "The \"computer\" inside the room is part of the story. It cannot see your real computer.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.saving.h",
+   "text": "Saving",
+   "task": "Check what is stored",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.saving",
+   "text": "Your session is only stored if you choose Save and leave, and then only in this browser's local storage. Display settings are remembered locally for convenience. Reset session data removes both.",
+   "task": "Check what is stored",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.llm.h",
+   "text": "Optional local language model",
+   "task": "Check what is sent",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.llm",
+   "text": "Off by default. If you turn it on, a short summary of in-room events (for example \"opened the drawer, 3 minutes ago\") is sent to a model server running on your own machine (localhost) to vary the wording of messages. Non-local addresses are refused. Every line is checked against what actually happened before it is shown.",
+   "task": "Check what is sent",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "end.kicker",
+   "text": "Ending \u00b7 {name}",
+   "task": "Understand the outcome",
+   "state": "ending shown",
+   "location": "App.ts showEnd"
+  },
+  {
+   "id": "end.detail.time",
+   "text": "{minutes} minute(s) in the room, {events} things touched.",
+   "task": "Understand the outcome",
+   "state": "ending shown",
+   "location": "Endings.ts finish"
+  },
+  {
+   "id": "end.detail.privacy",
+   "text": "Everything it knew came from inside the room, and it is gone when you close this tab.",
+   "task": "Understand the outcome",
+   "state": "ending shown",
+   "location": "Endings.ts finish"
+  },
+  {
+   "id": "end.restart",
+   "text": "Begin again",
+   "task": "Play again",
+   "state": "ending shown",
+   "location": "Overlay.ts showEnd"
+  },
+  {
+   "id": "end.exit",
+   "text": "Exit",
+   "task": "Leave",
+   "state": "ending shown",
+   "location": "Overlay.ts showEnd"
+  },
+  {
+   "id": "left.title",
+   "text": "You left the room.",
+   "task": "Understand the state after leaving",
+   "state": "left screen",
+   "location": "Overlay.ts left"
+  },
+  {
+   "id": "left.body",
+   "text": "Nothing is running. Nothing was kept unless you saved.",
+   "task": "Understand the state after leaving",
+   "state": "left screen",
+   "location": "Overlay.ts left"
+  },
+  {
+   "id": "left.return",
+   "text": "Go back in",
+   "task": "Return",
+   "state": "left screen",
+   "location": "Overlay.ts left"
+  }
+ ]
+}

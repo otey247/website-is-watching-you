@@ -1,4 +1,5 @@
 import type { Settings } from '../persistence/Persistence';
+import { isLocalEndpoint } from '../narrative/llm';
 
 export interface OverlayCallbacks {
   onEnter(): void;
@@ -9,31 +10,52 @@ export interface OverlayCallbacks {
   onRestart(): void;
   onReset(): void;
   onExit(): void;
-  onReturn(): void;
+  /** From the "left the room" screen: continue the saved session (true) or start a new one (false). */
+  onReturn(resumeSaved: boolean): void;
   onSettings(s: Settings): void;
 }
 
+/** True on phones and tablets, where controls are described as touch gestures. */
+const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+
+const CHEVRON = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 const PRIVACY_HTML = `
-  <h2>Privacy</h2>
-  <p>This is a work of fiction that happens entirely inside this browser tab.</p>
+  <h2 id="panel-title">Privacy</h2>
+  <p class="lede">This is a work of fiction that happens entirely inside this browser tab.</p>
   <h3>What the room observes</h3>
   <ul>
-    <li>Only what you do inside the 3D room: which objects you click, inspect or move, where the in-room camera points, and the pointer position over the room.</li>
-    <li>These events live in this tab's memory and are discarded when you close it or reset.</li>
+    <li>Only what you do inside the 3D room: which objects you click, inspect or move, where the in-room camera points, and where the pointer is over the room.</li>
+    <li>These events stay in this tab's memory. Closing the tab or deleting saved data discards them.</li>
   </ul>
   <h3>What it never touches</h3>
   <ul>
     <li>No webcam, microphone, location, contacts or files. The site never asks for those permissions.</li>
     <li>No browsing history, other tabs, cookies, fingerprinting or analytics. Nothing is sent to a server.</li>
-    <li>The "computer" inside the room is part of the story. It cannot see your real computer.</li>
+    <li>The computer inside the room is part of the story. It cannot see your real computer.</li>
   </ul>
   <h3>Saving</h3>
-  <p>Your session is only stored if you choose <strong>Save and leave</strong>, and then only in this browser's local storage. Display settings are remembered locally for convenience. <strong>Reset session data</strong> removes both.</p>
-  <h3>Optional local language model</h3>
-  <p>Off by default. If you turn it on, a short summary of in-room events (for example "opened the drawer, 3 minutes ago") is sent to a model server running on <em>your own machine</em> (localhost) to vary the wording of messages. Non-local addresses are refused. Every line is checked against what actually happened before it is shown.</p>
+  <p>A session is stored only when you choose <strong>Save and leave</strong>, and only in this browser's local storage. Settings are also kept there. <strong>Delete saved data</strong> in the pause menu removes both.</p>
+  <h3>Local language model</h3>
+  <p>Off by default. When it is on, a short summary of in-room events (for example "opened the drawer, 3 minutes ago") goes to a model server on <em>your own computer</em> (localhost) to vary the wording of messages. Other addresses are refused. Every line is checked against what actually happened before it is shown.</p>
 `;
 
-/** DOM chrome: entry, hint, menu, settings, privacy, endings. Neutral, high-contrast, solid controls. */
+const CONTROLS: { action: string; pointer: string; touch: string }[] = [
+  { action: 'Look around', pointer: 'Drag on empty space, or use the arrow keys', touch: 'Swipe on empty space' },
+  { action: 'Use or inspect', pointer: 'Click it. Enter or Space uses what is in the centre of the view', touch: 'Tap it' },
+  { action: 'Move the chair', pointer: 'Drag it', touch: 'Drag it' },
+  { action: 'Hold an object', pointer: 'Click a book, the cup or the figurine. Drag to turn it. Click a shelf slot to put it down', touch: 'Tap it, drag to turn it, tap a shelf slot to put it down' },
+  { action: 'Zoom', pointer: 'Mouse wheel', touch: 'Pinch' },
+  { action: 'Stop inspecting', pointer: 'Click elsewhere or press Esc', touch: 'Tap elsewhere' },
+  { action: 'Pause', pointer: 'Esc, or the pause button at the top right', touch: 'The pause button at the top right' },
+];
+
+function controlsHtml(): string {
+  const rows = CONTROLS.map((c) => `<div class="kv"><dt>${c.action}</dt><dd>${coarse ? c.touch : c.pointer}</dd></div>`).join('');
+  return `<h2 id="panel-title">Controls</h2><dl class="kv-list">${rows}</dl>`;
+}
+
+/** DOM chrome: entry, hint, menu, settings, privacy, controls, endings. Neutral, high-contrast, solid controls. */
 export class Overlay {
   readonly root: HTMLElement;
   private gate: HTMLElement;
@@ -60,19 +82,32 @@ export class Overlay {
     this.root = el('div', 'overlay');
     parent.appendChild(this.root);
 
+    const controlsLine = coarse
+      ? 'Swipe to look around. Tap things to use them. The pause button is at the top right.'
+      : 'Drag to look around. Click things to use them. Esc pauses.';
+
     this.gate = el('section', 'gate');
-    this.gate.setAttribute('aria-label', 'Start');
+    this.gate.setAttribute('aria-labelledby', 'gate-title');
     this.gate.innerHTML = `
       <div class="gate-inner">
-        <h1 class="wordmark">The Website<br/>Is Watching You</h1>
-        <p>An interactive room. Click and drag to look around; click things to use them.<br/>Best with headphones. Everything you do stays in this tab.</p>
+        <h1 class="wordmark" id="gate-title">The Website<br/>Is Watching You</h1>
+        <p class="gate-lede">A quiet room that learns how you explore it, and changes the things you are not looking at.</p>
+        <dl class="facts">
+          <div><dt>Content</dt><dd>Psychological horror with sudden sounds and light changes. You can turn those off in Settings.</dd></div>
+          <div><dt>Sound</dt><dd>Best with headphones.</dd></div>
+          <div><dt>Controls</dt><dd>${controlsLine}</dd></div>
+          <div><dt>Privacy</dt><dd>Runs in this tab. No camera, microphone or network requests.</dd></div>
+        </dl>
         <div class="row">
-          <button class="btn primary" data-act="enter">Enter</button>
+          <button class="btn primary" data-act="enter">Enter the room</button>
           ${opts.hasSave ? '<button class="btn" data-act="resume">Resume saved session</button>' : ''}
-          <button class="btn text" data-act="privacy">Privacy</button>
-          <button class="btn text" data-act="settings">Settings</button>
         </div>
-        <div class="loading" aria-live="polite"></div>
+        <div class="row links">
+          <button class="btn text" data-act="settings">Settings</button>
+          <button class="btn text" data-act="controls">Controls</button>
+          <button class="btn text" data-act="privacy">Privacy</button>
+        </div>
+        <p class="loading" role="status"></p>
       </div>`;
     this.loading = this.gate.querySelector('.loading')!;
     this.root.appendChild(this.gate);
@@ -85,7 +120,7 @@ export class Overlay {
     this.menuBtn = document.createElement('button');
     this.menuBtn.className = 'menu-btn';
     this.menuBtn.setAttribute('aria-label', 'Pause menu');
-    this.menuBtn.innerHTML = '<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="4" height="14" rx="1"/><rect x="11" y="2" width="4" height="14" rx="1"/></svg>';
+    this.menuBtn.innerHTML = '<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3.5" height="13" rx="1"/><rect x="11" y="2.5" width="3.5" height="13" rx="1"/></svg>';
     this.menuBtn.style.display = 'none';
     this.menuBtn.addEventListener('click', () => (this.menuOpen ? this.closeMenu() : this.openMenu()));
     this.root.appendChild(this.menuBtn);
@@ -96,6 +131,7 @@ export class Overlay {
     this.scrim = el('div', 'scrim');
     this.scrim.setAttribute('role', 'dialog');
     this.scrim.setAttribute('aria-modal', 'true');
+    this.scrim.setAttribute('aria-labelledby', 'panel-title');
     this.panel = el('div', 'panel');
     this.scrim.appendChild(this.panel);
     this.root.appendChild(this.scrim);
@@ -105,7 +141,7 @@ export class Overlay {
     this.root.appendChild(this.end);
 
     this.left = el('section', 'left-screen');
-    this.left.innerHTML = `<div class="gate-inner"><h1 class="wordmark">You left the room.</h1><p>Nothing is running. Nothing was kept unless you saved.</p><div class="row"><button class="btn primary" data-act="return">Go back in</button></div></div>`;
+    this.left.setAttribute('aria-labelledby', 'left-title');
     this.root.appendChild(this.left);
 
     this.live = el('div', 'sr-only');
@@ -113,7 +149,7 @@ export class Overlay {
     this.root.appendChild(this.live);
 
     this.root.addEventListener('click', (e) => this.onClick(e));
-    this.scrim.addEventListener('keydown', (e) => this.trapFocus(e));
+    this.scrim.addEventListener('keydown', (e) => this.onPanelKey(e));
   }
 
   private onClick(e: MouseEvent): void {
@@ -130,6 +166,9 @@ export class Overlay {
       case 'privacy':
         this.showPanel(PRIVACY_HTML + this.backButton(), true);
         break;
+      case 'controls':
+        this.showPanel(controlsHtml() + this.backButton(), true);
+        break;
       case 'settings':
         this.showSettings();
         break;
@@ -143,10 +182,26 @@ export class Overlay {
         this.cb.onSave();
         break;
       case 'restart':
+        this.confirm({
+          title: 'Start a new session?',
+          body: 'This session ends and the room resets. Anything you have not saved is lost.',
+          action: 'Restart',
+          act: 'restart-confirmed',
+        });
+        break;
+      case 'restart-confirmed':
         this.closeMenu();
         this.cb.onRestart();
         break;
       case 'reset':
+        this.confirm({
+          title: 'Delete saved data?',
+          body: 'This removes your saved session and your settings from this browser, then starts a new session. You can\u2019t undo this.',
+          action: 'Delete and restart',
+          act: 'reset-confirmed',
+        });
+        break;
+      case 'reset-confirmed':
         this.closeMenu();
         this.cb.onReset();
         break;
@@ -154,21 +209,33 @@ export class Overlay {
         this.closeMenu();
         this.cb.onExit();
         break;
-      case 'return':
+      case 'return-saved':
         this.left.classList.remove('open');
-        this.cb.onReturn();
+        this.cb.onReturn(true);
+        break;
+      case 'return-new':
+        this.left.classList.remove('open');
+        this.cb.onReturn(false);
         break;
     }
   }
 
   private backButton(): string {
-    return this.menuBtn.style.display === 'none'
-      ? '<div class="back"><button class="btn" data-act="close">Close</button></div>'
-      : '<div class="back"><button class="btn" data-act="menu">Back</button></div>';
+    return this.menuOpen
+      ? '<div class="back"><button class="btn" data-act="menu">Back</button></div>'
+      : '<div class="back"><button class="btn" data-act="close">Close</button></div>';
   }
 
+  /** Status under the Enter button while the room is being built. */
   setLoading(text: string): void {
     this.loading.textContent = text;
+  }
+
+  /** Move keyboard focus to the Enter button, unless the player has already focused something. */
+  focusEnter(): void {
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    this.gate.querySelector<HTMLButtonElement>('[data-act="enter"]')?.focus();
   }
 
   hideGate(): void {
@@ -216,17 +283,34 @@ export class Overlay {
   }
 
   private renderMenu(): void {
+    const row = (act: string, label: string, desc: string) =>
+      `<button class="row-btn" data-act="${act}" aria-labelledby="m-${act}" aria-describedby="m-${act}-d"><span class="row-text"><span class="row-label" id="m-${act}">${label}</span><span class="row-desc" id="m-${act}-d">${desc}</span></span>${CHEVRON}</button>`;
+    const nav = (act: string, label: string) => `<button class="row-btn" data-act="${act}"><span class="row-label">${label}</span>${CHEVRON}</button>`;
     this.showPanel(`
-      <h2>Paused</h2>
-      <p>The room waits while this menu is open.</p>
-      <div class="stack">
-        <button class="btn primary" data-act="close">Resume</button>
-        <button class="btn" data-act="settings">Settings</button>
-        <button class="btn" data-act="privacy">Privacy</button>
-        ${this.opts.canSave ? '<button class="btn" data-act="save">Save and leave</button>' : ''}
-        <button class="btn" data-act="restart">Restart</button>
-        <button class="btn" data-act="reset">Reset session data</button>
-        <button class="btn" data-act="exit">Exit</button>
+      <h2 id="panel-title">Paused</h2>
+      <p class="lede">Time in the room is stopped until you resume.</p>
+      <button class="btn primary block" data-act="close">Resume</button>
+      <div class="list" role="group" aria-label="Options">
+        ${nav('settings', 'Settings')}
+        ${nav('controls', 'Controls')}
+        ${nav('privacy', 'Privacy')}
+      </div>
+      <h3>This session</h3>
+      <div class="list" role="group" aria-label="This session">
+        ${this.opts.canSave ? row('save', 'Save and leave', 'Keep this session in this browser and continue it later.') : ''}
+        ${row('restart', 'Restart', 'Start a new session. Unsaved progress is lost.')}
+        ${row('exit', 'Leave without saving', 'Stop the room. This session is not kept.')}
+        ${row('reset', 'Delete saved data', 'Remove the saved session and your settings from this browser.')}
+      </div>`);
+  }
+
+  private confirm(c: { title: string; body: string; action: string; act: string }): void {
+    this.showPanel(`
+      <h2 id="panel-title">${c.title}</h2>
+      <p class="lede">${c.body}</p>
+      <div class="row confirm">
+        <button class="btn" data-act="menu">Cancel</button>
+        <button class="btn danger" data-act="${c.act}">${c.action}</button>
       </div>`);
   }
 
@@ -254,22 +338,35 @@ export class Overlay {
 
   private showSettings(): void {
     const s = this.settings;
+    const sw = (id: string, checked: boolean, describedBy?: string) =>
+      `<span class="switch"><input id="${id}" type="checkbox" role="switch" ${checked ? 'checked' : ''} ${describedBy ? `aria-describedby="${describedBy}"` : ''}/><span></span></span>`;
     this.showPanel(`
-      <h2>Settings</h2>
+      <h2 id="panel-title">Settings</h2>
       <h3>Sound</h3>
-      <div class="field"><label for="vol">Volume</label><input id="vol" type="range" min="0" max="1" step="0.05" value="${s.volume}"/></div>
-      <div class="field"><label for="mute">Mute</label><span class="switch"><input id="mute" type="checkbox" ${s.muted ? 'checked' : ''}/><span></span></span></div>
+      <div class="field"><label for="vol">Volume</label><span class="range"><input id="vol" type="range" min="0" max="1" step="0.05" value="${s.volume}"/><output for="vol" id="volOut">${pct(s.volume)}</output></span></div>
+      <div class="field"><label for="mute">Mute</label>${sw('mute', s.muted)}</div>
       <h3>Comfort</h3>
-      <div class="field"><div><label for="rm">Reduced motion</label><small>Faster camera moves, no sway, fewer moving effects.</small></div><span class="switch"><input id="rm" type="checkbox" ${s.reducedMotion ? 'checked' : ''}/><span></span></span></div>
-      <div class="field"><div><label for="sudden">Sudden events</label><small>Off removes abrupt light and sound events.</small></div><span class="switch"><input id="sudden" type="checkbox" ${s.suddenEvents ? 'checked' : ''}/><span></span></span></div>
+      <div class="field"><div><label for="rm">Reduced motion</label><small id="rm-d">Faster camera moves, no sway, fewer moving effects.</small></div>${sw('rm', s.reducedMotion, 'rm-d')}</div>
+      <div class="field"><div><label for="sudden">Sudden events</label><small id="sudden-d">Turn off to remove abrupt light and sound events.</small></div>${sw('sudden', s.suddenEvents, 'sudden-d')}</div>
       <h3>Graphics</h3>
-      <div class="field"><div><label for="q">Quality</label><small>Low targets 30 fps on phones.</small></div><select id="q"><option value="high" ${s.quality === 'high' ? 'selected' : ''}>High</option><option value="low" ${s.quality === 'low' ? 'selected' : ''}>Low</option></select></div>
-      <h3>Optional local language model</h3>
-      <div class="field"><div><label for="llm">Vary messages with a local model</label><small>Sends short in-room event summaries to a model on this machine only. See Privacy.</small></div><span class="switch"><input id="llm" type="checkbox" ${s.localModel ? 'checked' : ''}/><span></span></span></div>
-      <div class="field"><label for="llmUrl">Endpoint</label><input id="llmUrl" type="text" value="${s.localModelEndpoint}" spellcheck="false"/></div>
-      <div class="field"><label for="llmName">Model</label><input id="llmName" type="text" value="${s.localModelName}" spellcheck="false"/></div>
+      <div class="field"><div><label for="q">Quality</label><small id="q-d">Low turns off depth of field and floating dust. Try it if the room stutters.</small></div><select id="q" aria-describedby="q-d"><option value="high" ${s.quality === 'high' ? 'selected' : ''}>High</option><option value="low" ${s.quality === 'low' ? 'selected' : ''}>Low</option></select></div>
+      <h3>Local language model</h3>
+      <div class="field"><div><label for="llm">Vary messages with a local model</label><small id="llm-d">Off by default. Sends short summaries of in-room events to a model on this computer only. See Privacy.</small></div>${sw('llm', s.localModel, 'llm-d')}</div>
+      <div class="llm-fields"${s.localModel ? '' : ' hidden'}>
+        <div class="field stacked"><label for="llmUrl">Endpoint</label><input id="llmUrl" type="url" value="${attr(s.localModelEndpoint)}" spellcheck="false" autocomplete="off" aria-describedby="llmUrl-e"/><small class="error" id="llmUrl-e"></small></div>
+        <div class="field stacked"><label for="llmName">Model</label><input id="llmName" type="text" value="${attr(s.localModelName)}" spellcheck="false" autocomplete="off"/></div>
+      </div>
       ${this.backButton()}`);
     const q = <T extends HTMLElement>(id: string) => this.panel.querySelector<T>(`#${id}`)!;
+    const llmFields = this.panel.querySelector<HTMLElement>('.llm-fields')!;
+    const validateEndpoint = () => {
+      const input = q<HTMLInputElement>('llmUrl');
+      const ok = isLocalEndpoint(input.value.trim());
+      input.setAttribute('aria-invalid', String(!ok));
+      q<HTMLElement>('llmUrl-e').textContent = ok
+        ? ''
+        : 'Use a localhost address, such as http://localhost:11434. Other addresses are refused, so the model stays off.';
+    };
     const commit = () => {
       this.settings = {
         volume: Number(q<HTMLInputElement>('vol').value),
@@ -281,14 +378,19 @@ export class Overlay {
         localModelEndpoint: q<HTMLInputElement>('llmUrl').value.trim(),
         localModelName: q<HTMLInputElement>('llmName').value.trim(),
       };
+      q<HTMLOutputElement>('volOut').textContent = pct(this.settings.volume);
+      llmFields.hidden = !this.settings.localModel;
+      if (this.settings.localModel) validateEndpoint();
       this.cb.onSettings(this.settings);
     };
     this.panel.querySelectorAll('input, select').forEach((i) => i.addEventListener('change', commit));
     q<HTMLInputElement>('vol').addEventListener('input', commit);
+    if (s.localModel) validateEndpoint();
   }
 
-  showEnd(kicker: string, title: string, body: string, onRestart: () => void, onExit: () => void): void {
-    this.end.innerHTML = `<div class="end-inner"><div class="kicker">${kicker}</div><h2>${title}</h2><p>${body}</p><div class="row"><button class="btn primary" data-end="restart">Begin again</button><button class="btn" data-end="exit">Exit</button></div></div>`;
+  /** The end card. `note` is a quieter line under the summary. */
+  showEnd(kicker: string, title: string, body: string, note: string, onRestart: () => void, onExit: () => void): void {
+    this.end.innerHTML = `<div class="end-inner"><p class="kicker">${kicker}</p><h2>${title}</h2><p class="summary">${body}</p><p class="note">${note}</p><div class="row"><button class="btn primary" data-end="restart">Start again</button><button class="btn" data-end="exit">Leave</button></div></div>`;
     this.end.classList.add('open');
     this.end.querySelector<HTMLButtonElement>('[data-end="restart"]')!.onclick = () => {
       this.end.classList.remove('open');
@@ -305,24 +407,44 @@ export class Overlay {
     this.end.classList.remove('open');
   }
 
-  showLeft(): void {
+  /** The screen after leaving. It says whether anything was kept and offers only what is possible. */
+  showLeft(hasSave: boolean): void {
+    const body = hasSave
+      ? 'Nothing is running. Your saved session is in this browser.'
+      : 'Nothing is running, and this session was not saved.';
+    const actions = hasSave
+      ? '<button class="btn primary" data-act="return-saved">Resume saved session</button><button class="btn" data-act="return-new">Start a new session</button>'
+      : '<button class="btn primary" data-act="return-new">Start a new session</button>';
+    this.left.innerHTML = `<div class="gate-inner"><h1 class="wordmark" id="left-title">You left the room.</h1><p class="gate-lede">${body}</p><div class="row">${actions}</div></div>`;
     this.left.classList.add('open');
     this.menuBtn.style.display = 'none';
+    this.left.querySelector<HTMLButtonElement>('button')?.focus();
   }
 
   hideMenuButton(hidden: boolean): void {
     this.menuBtn.style.display = hidden ? 'none' : '';
   }
 
+  /** Report an outcome inside the open panel (and to screen readers). */
   toast(text: string): void {
     this.announce(text);
     const p = this.panel.querySelector('p');
-    if (p && this.scrim.classList.contains('open')) p.textContent = text;
+    if (p && this.scrim.classList.contains('open')) {
+      p.textContent = text;
+      p.classList.add('error');
+    }
   }
 
-  private trapFocus(e: KeyboardEvent): void {
+  private onPanelKey(e: KeyboardEvent): void {
+    // Panels opened from the entry screen close with Escape; in the room, the app's Escape handler closes the menu.
+    if (e.key === 'Escape' && !this.menuOpen) {
+      e.preventDefault();
+      this.closeMenu();
+      this.gate.querySelector<HTMLButtonElement>('[data-act="enter"]')?.focus();
+      return;
+    }
     if (e.key !== 'Tab') return;
-    const f = [...this.panel.querySelectorAll<HTMLElement>('button, input, select')];
+    const f = [...this.panel.querySelectorAll<HTMLElement>('button, input, select')].filter((x) => !x.closest('[hidden]'));
     if (!f.length) return;
     const i = f.indexOf(document.activeElement as HTMLElement);
     if (e.shiftKey && i <= 0) {
@@ -339,4 +461,12 @@ function el(tag: string, cls: string): HTMLElement {
   const e = document.createElement(tag);
   e.className = cls;
   return e;
+}
+
+function pct(v: number): string {
+  return `${Math.round(v * 100)}%`;
+}
+
+function attr(v: string): string {
+  return v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }

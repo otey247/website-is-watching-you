@@ -1,0 +1,1543 @@
+{
+ "items": [
+  {
+   "before": "The Website Is Watching You",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts gate h1 in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "gate.title",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "gate ready",
+   "target": "The Website Is Watching You",
+   "task": "Decide whether to start"
+  },
+  {
+   "before": "An interactive room. Click and drag to look around; click things to use them. Best with headphones. Everything you do stays in this tab.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts gate p in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "gate.intro",
+   "issue": "Mixed product description, pointer-only controls and privacy into one paragraph; touch players were told to click.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "The lede now says what the experience does. Controls and privacy moved to labelled rows below it (gate.facts.*).",
+   "requirements": [
+    "COPY-01",
+    "COPY-02"
+   ],
+   "role": "player",
+   "state": "gate ready",
+   "target": "A quiet room that learns how you explore it, and changes the things you are not looking at.",
+   "task": "Decide whether to start"
+  },
+  {
+   "before": "Enter",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts gate button in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "gate.enter",
+   "issue": "Bare verb next to a game title.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Names the destination of the primary action.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "gate ready",
+   "target": "Enter the room",
+   "task": "Start a session"
+  },
+  {
+   "before": "Resume saved session",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts gate button in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "gate.resume",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "gate, save exists",
+   "target": "Resume saved session",
+   "task": "Continue a saved session"
+  },
+  {
+   "before": "Privacy",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts gate text button in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "gate.privacy",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "gate",
+   "target": "Privacy",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "Settings",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts gate text button in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "gate.settings",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "gate",
+   "target": "Settings",
+   "task": "Adjust comfort before starting"
+  },
+  {
+   "before": "Preparing the room\u2026",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "App.ts setLoading in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "gate.loading",
+   "issue": "'Preparing' is vague.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "The room geometry, textures and audio are generated at this point.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "gate loading",
+   "target": "Building the room\u2026",
+   "task": "Wait for the room to build"
+  },
+  {
+   "before": "Take a look around.",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "App.ts / Endings.ts showHint in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "room.hint",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "room, new session",
+   "target": "Take a look around.",
+   "task": "Orient after entering"
+  },
+  {
+   "before": "Pause menu",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts menu button aria-label in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "room.menu.name",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate accessible name for the pause button.",
+   "requirements": [
+    "A11Y-01"
+   ],
+   "role": "player",
+   "state": "room",
+   "target": "Pause menu",
+   "task": "Open the pause menu"
+  },
+  {
+   "before": "Paused",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts renderMenu h2 in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.title",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "menu open",
+   "target": "Paused",
+   "task": "Understand the paused state"
+  },
+  {
+   "before": "The room waits while this menu is open.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts renderMenu p in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.note",
+   "issue": "Vague about what 'waits'.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "The session clock is paused while the menu is open (verified in e2e 11).",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "menu open",
+   "target": "Time in the room is stopped until you resume.",
+   "task": "Understand the paused state"
+  },
+  {
+   "before": "Resume",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts renderMenu in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.resume",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "menu open",
+   "target": "Resume",
+   "task": "Return to the room"
+  },
+  {
+   "before": "Settings",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts renderMenu in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.settings",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "menu open",
+   "target": "Settings",
+   "task": "Adjust settings"
+  },
+  {
+   "before": "Privacy",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts renderMenu in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.privacy",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "menu open",
+   "target": "Privacy",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "Save and leave",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts renderMenu in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.save",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate. A description was added (menu.save.desc).",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "menu open, storage available",
+   "target": "Save and leave",
+   "task": "Keep this session for later"
+  },
+  {
+   "before": "Restart",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts renderMenu in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.restart",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate label. A description and a confirmation step were added.",
+   "requirements": [
+    "COPY-04",
+    "INT-04"
+   ],
+   "role": "player",
+   "state": "menu open",
+   "target": "Restart",
+   "task": "Start over"
+  },
+  {
+   "before": "Reset session data",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts renderMenu in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.reset",
+   "issue": "'Reset session data' did not say it also deletes settings and cannot be undone.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Names the effect; description and confirmation give scope.",
+   "requirements": [
+    "COPY-04",
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "menu open",
+   "target": "Delete saved data",
+   "task": "Remove stored data"
+  },
+  {
+   "before": "Exit",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts renderMenu in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.exit",
+   "issue": "'Exit' hid that the current session is discarded.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Leaving and returning starts a new session unless the player saved.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "role": "player",
+   "state": "menu open",
+   "target": "Leave without saving",
+   "task": "Leave the room"
+  },
+  {
+   "before": "This browser is not allowing local storage, so the session could not be saved.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "App.ts toast in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.save.failed",
+   "issue": "Did not say what state the player is left in.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "States the failure, the cause and that the session continues.",
+   "requirements": [
+    "COPY-05",
+    "COPY-06"
+   ],
+   "role": "player",
+   "state": "menu open, save failed",
+   "target": "Could not save. This browser is blocking local storage, so the session is still running and nothing was kept.",
+   "task": "Recover from a failed save"
+  },
+  {
+   "before": "Session data and settings were cleared.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "App.ts announce in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "menu.reset.done",
+   "issue": "Did not mention the restart that follows.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Reset also restarts the room.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "after reset (screen reader only)",
+   "target": "Saved session and settings deleted. A new session has started.",
+   "task": "Confirm deletion"
+  },
+  {
+   "before": "Settings",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts showSettings in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.title",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Settings",
+   "task": "Adjust settings"
+  },
+  {
+   "before": "Sound",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts showSettings h3 in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.sound",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Sound",
+   "task": "Find sound settings"
+  },
+  {
+   "before": "Volume",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts label in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.volume",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Volume",
+   "task": "Set volume"
+  },
+  {
+   "before": "Mute",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts label in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.mute",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Mute",
+   "task": "Mute sound"
+  },
+  {
+   "before": "Comfort",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts h3 in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.comfort",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Comfort",
+   "task": "Find comfort settings"
+  },
+  {
+   "before": "Reduced motion",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts label in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.rm",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Reduced motion",
+   "task": "Reduce motion"
+  },
+  {
+   "before": "Faster camera moves, no sway, fewer moving effects.",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts small in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.rm.help",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Faster camera moves, no sway, fewer moving effects.",
+   "task": "Reduce motion"
+  },
+  {
+   "before": "Sudden events",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts label in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.sudden",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Sudden events",
+   "task": "Avoid startles"
+  },
+  {
+   "before": "Off removes abrupt light and sound events.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts small in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.sudden.help",
+   "issue": "Read as a statement about the Off state rather than an instruction.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Same fact, phrased as the action.",
+   "requirements": [
+    "COPY-06"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Turn off to remove abrupt light and sound events.",
+   "task": "Avoid startles"
+  },
+  {
+   "before": "Graphics",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts h3 in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.graphics",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Graphics",
+   "task": "Find graphics settings"
+  },
+  {
+   "before": "Quality",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts label in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.quality",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Quality",
+   "task": "Fix stutter"
+  },
+  {
+   "before": "Low targets 30 fps on phones.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts small in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.quality.help",
+   "issue": "Inaccurate: the 30 fps budget applies to phones at any quality; Low disables depth of field and dust (PostFX.ts, App.applySettings).",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Describes what the setting actually changes and when to use it.",
+   "requirements": [
+    "COPY-01",
+    "TASK-04"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Low turns off depth of field and floating dust. Try it if the room stutters.",
+   "task": "Fix stutter"
+  },
+  {
+   "before": "Optional local language model",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts h3 in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.llm.section",
+   "issue": "'Optional' repeated what the toggle and help already say.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Shorter heading; 'Off by default' moved into the help.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Local language model",
+   "task": "Find model settings"
+  },
+  {
+   "before": "Vary messages with a local model",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts label in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.llm",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Vary messages with a local model",
+   "task": "Turn on the local model"
+  },
+  {
+   "before": "Sends short in-room event summaries to a model on this machine only. See Privacy.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts small in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.llm.help",
+   "issue": "'this machine' vs 'computer'; default state missing.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "States the default and the data boundary.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Off by default. Sends short summaries of in-room events to a model on this computer only. See Privacy.",
+   "task": "Turn on the local model"
+  },
+  {
+   "before": "Endpoint",
+   "channel": "visible text",
+   "decision": "fix",
+   "evidence": "Overlay.ts label in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.llm.endpoint",
+   "issue": "Non-local endpoints were silently ignored, leaving the player to think the model was on.",
+   "locale": "en",
+   "presentation": {
+    "visibility": "only when the local model toggle is on",
+    "binding": "inline error llmUrl-e via aria-describedby and aria-invalid"
+   },
+   "reason": "Fields now appear only when the toggle is on, and a non-local address shows an inline error (llmUrl-e).",
+   "requirements": [
+    "COPY-06",
+    "A11Y-05"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Endpoint",
+   "task": "Point to a local model"
+  },
+  {
+   "before": "Model",
+   "channel": "visible text",
+   "decision": "fix",
+   "evidence": "Overlay.ts label in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "settings.llm.model",
+   "issue": "Shown while the feature was off.",
+   "locale": "en",
+   "presentation": {
+    "visibility": "only when the local model toggle is on"
+   },
+   "reason": "Shown only when the toggle is on.",
+   "requirements": [
+    "COPY-03"
+   ],
+   "role": "player",
+   "state": "settings open",
+   "target": "Model",
+   "task": "Choose the model"
+  },
+  {
+   "before": "Back",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts backButton in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "panel.back",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "panel open from menu",
+   "target": "Back",
+   "task": "Return to the menu"
+  },
+  {
+   "before": "Close",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts backButton in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "panel.close",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "panel open from gate",
+   "target": "Close",
+   "task": "Close the panel"
+  },
+  {
+   "before": "Privacy",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.title",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "Privacy",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "This is a work of fiction that happens entirely inside this browser tab.",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.lead",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "This is a work of fiction that happens entirely inside this browser tab.",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "What the room observes",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.observes.h",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "What the room observes",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "Only what you do inside the 3D room: which objects you click, inspect or move, where the in-room camera points, and the pointer position over the room.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.observes.1",
+   "issue": "Minor wording.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Same facts.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "Only what you do inside the 3D room: which objects you click, inspect or move, where the in-room camera points, and where the pointer is over the room.",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "These events live in this tab's memory and are discarded when you close it or reset.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.observes.2",
+   "issue": "Referred to 'reset', which is now 'Delete saved data'.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Keeps vocabulary consistent with the menu.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "These events stay in this tab's memory. Closing the tab or deleting saved data discards them.",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "What it never touches",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.never.h",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "What it never touches",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "No webcam, microphone, location, contacts or files. The site never asks for those permissions.",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.never.1",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "No webcam, microphone, location, contacts or files. The site never asks for those permissions.",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "No browsing history, other tabs, cookies, fingerprinting or analytics. Nothing is sent to a server.",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.never.2",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "No browsing history, other tabs, cookies, fingerprinting or analytics. Nothing is sent to a server.",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "The \"computer\" inside the room is part of the story. It cannot see your real computer.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.never.3",
+   "issue": "Scare quotes.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Same fact.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "The computer inside the room is part of the story. It cannot see your real computer.",
+   "task": "Check what is observed"
+  },
+  {
+   "before": "Saving",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.saving.h",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "Saving",
+   "task": "Check what is stored"
+  },
+  {
+   "before": "Your session is only stored if you choose Save and leave, and then only in this browser's local storage. Display settings are remembered locally for convenience. Reset session data removes both.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.saving",
+   "issue": "Referred to 'Reset session data' and 'display settings' (all settings are stored).",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate scope and current labels.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "A session is stored only when you choose Save and leave, and only in this browser's local storage. Settings are also kept there. Delete saved data in the pause menu removes both.",
+   "task": "Check what is stored"
+  },
+  {
+   "before": "Optional local language model",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.llm.h",
+   "issue": "Matches the settings heading.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Consistent vocabulary.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "Local language model",
+   "task": "Check what is sent"
+  },
+  {
+   "before": "Off by default. If you turn it on, a short summary of in-room events (for example \"opened the drawer, 3 minutes ago\") is sent to a model server running on your own machine (localhost) to vary the wording of messages. Non-local addresses are refused. Every line is checked against what actually happened before it is shown.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "PRIVACY_HTML in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "privacy.llm",
+   "issue": "Minor wording.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Same facts.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "role": "player",
+   "state": "privacy open",
+   "target": "Off by default. When it is on, a short summary of in-room events (for example \"opened the drawer, 3 minutes ago\") goes to a model server on your own computer (localhost) to vary the wording of messages. Other addresses are refused. Every line is checked against what actually happened before it is shown.",
+   "task": "Check what is sent"
+  },
+  {
+   "before": "Ending \u00b7 {name}",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "App.ts showEnd in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "end.kicker",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "ending shown",
+   "target": "Ending \u00b7 {name}",
+   "task": "Understand the outcome"
+  },
+  {
+   "before": "{minutes} minute(s) in the room, {events} things touched.",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Endings.ts finish in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "end.detail.time",
+   "issue": "'things touched' implied distinct objects; the value is the interaction count (Telemetry.interactionCount).",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate count with plural handling.",
+   "requirements": [
+    "COPY-01",
+    "AI-02"
+   ],
+   "role": "player",
+   "state": "ending shown",
+   "target": "{minutes} minute(s) in the room. {events} interaction(s).",
+   "task": "Understand the outcome"
+  },
+  {
+   "before": "Everything it knew came from inside the room, and it is gone when you close this tab.",
+   "channel": "visible text",
+   "decision": "fix",
+   "evidence": "Endings.ts finish in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "end.detail.privacy",
+   "issue": "False when a saved session exists, because saves stay in local storage.",
+   "locale": "en",
+   "presentation": {
+    "visibility": "only when no saved session exists",
+    "binding": "App.showEnd reads Persistence.hasSave()"
+   },
+   "reason": "Shown only when there is no save. With a save, end.detail.privacy.saved is shown instead.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "ending shown",
+   "target": "Everything it knew came from inside the room, and it is gone when you close this tab.",
+   "task": "Understand the outcome"
+  },
+  {
+   "before": "Begin again",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts showEnd in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "end.restart",
+   "issue": "Archaic phrasing.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Plain verb.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "ending shown",
+   "target": "Start again",
+   "task": "Play again"
+  },
+  {
+   "before": "Exit",
+   "channel": "visible text",
+   "decision": "rewrite",
+   "evidence": "Overlay.ts showEnd in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "end.exit",
+   "issue": "Matches the 'You left the room' screen it leads to.",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Consistent vocabulary.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "ending shown",
+   "target": "Leave",
+   "task": "Leave"
+  },
+  {
+   "before": "You left the room.",
+   "channel": "visible text",
+   "decision": "keep",
+   "evidence": "Overlay.ts left in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "left.title",
+   "issue": "",
+   "locale": "en",
+   "presentation": {},
+   "reason": "Accurate and needed at this point.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "role": "player",
+   "state": "left screen",
+   "target": "You left the room.",
+   "task": "Understand the state after leaving"
+  },
+  {
+   "before": "Nothing is running. Nothing was kept unless you saved.",
+   "channel": "visible text",
+   "decision": "fix",
+   "evidence": "Overlay.ts left in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "left.body",
+   "issue": "One sentence for both saved and unsaved outcomes; the player could not tell which applied.",
+   "locale": "en",
+   "presentation": {
+    "visibility": "only when no saved session exists",
+    "binding": "Overlay.showLeft(hasSave)"
+   },
+   "reason": "Screen now reads the save state (left.body.saved for the saved case).",
+   "requirements": [
+    "COPY-05"
+   ],
+   "role": "player",
+   "state": "left screen",
+   "target": "Nothing is running, and this session was not saved.",
+   "task": "Understand the state after leaving"
+  },
+  {
+   "before": "Go back in",
+   "channel": "visible text",
+   "decision": "fix",
+   "evidence": "Overlay.ts left in the 19d30ce snapshot; rendered before and after at 1440x900 and 390x844",
+   "id": "left.return",
+   "issue": "'Go back in' silently loaded an older save if one existed, or started a new session otherwise.",
+   "locale": "en",
+   "presentation": {
+    "binding": "onReturn(false): always starts a new session"
+   },
+   "reason": "Two explicit actions: left.resume when a save exists, and this one.",
+   "requirements": [
+    "COPY-05",
+    "INT-01"
+   ],
+   "role": "player",
+   "state": "left screen",
+   "target": "Start a new session",
+   "task": "Return"
+  },
+  {
+   "id": "gate.facts.content",
+   "before": null,
+   "target": "Psychological horror with sudden sounds and light changes. You can turn those off in Settings.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "gate",
+   "task": "Decide whether to start",
+   "issue": "",
+   "reason": "No content or comfort information before starting a horror experience.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts gate"
+   }
+  },
+  {
+   "id": "gate.facts.sound",
+   "before": null,
+   "target": "Best with headphones.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "gate",
+   "task": "Decide whether to start",
+   "issue": "",
+   "reason": "Moved from the intro paragraph.",
+   "requirements": [
+    "COPY-01"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts gate"
+   }
+  },
+  {
+   "id": "gate.facts.controls",
+   "before": null,
+   "target": "Drag to look around. Click things to use them. Esc pauses. (Touch: Swipe to look around. Tap things to use them. The pause button is at the top right.)",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "gate",
+   "task": "Learn the controls",
+   "issue": "",
+   "reason": "Moved from the intro and adapted to pointer type.",
+   "requirements": [
+    "COPY-02"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts gate"
+   }
+  },
+  {
+   "id": "gate.facts.privacy",
+   "before": null,
+   "target": "Runs in this tab. No camera, microphone or network requests.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "gate",
+   "task": "Decide whether to start",
+   "issue": "",
+   "reason": "Moved from the intro paragraph with the concrete boundary.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts gate"
+   }
+  },
+  {
+   "id": "gate.controls",
+   "before": null,
+   "target": "Controls",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "gate and menu",
+   "task": "Learn the controls",
+   "issue": "",
+   "reason": "Keyboard and object controls were only in the README.",
+   "requirements": [
+    "A11Y-01",
+    "COPY-06"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts gate"
+   }
+  },
+  {
+   "id": "controls.panel",
+   "before": null,
+   "target": "Controls panel: Look around, Use or inspect, Move the chair, Hold an object, Zoom, Stop inspecting, Pause, each with pointer or touch instructions",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "controls open",
+   "task": "Learn the controls",
+   "issue": "",
+   "reason": "New panel; text matches Interaction.ts and App.onKey.",
+   "requirements": [
+    "COPY-06"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts controls panel"
+   }
+  },
+  {
+   "id": "menu.section",
+   "before": null,
+   "target": "This session",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "menu open",
+   "task": "Manage the session",
+   "issue": "",
+   "reason": "Groups the actions that change or discard the session.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts renderMenu"
+   }
+  },
+  {
+   "id": "menu.save.desc",
+   "before": null,
+   "target": "Keep this session in this browser and continue it later.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "menu open",
+   "task": "Keep this session",
+   "issue": "",
+   "reason": "States the effect before commitment.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts renderMenu"
+   }
+  },
+  {
+   "id": "menu.restart.desc",
+   "before": null,
+   "target": "Start a new session. Unsaved progress is lost.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "menu open",
+   "task": "Start over",
+   "issue": "",
+   "reason": "States the consequence before commitment.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts renderMenu"
+   }
+  },
+  {
+   "id": "menu.exit.desc",
+   "before": null,
+   "target": "Stop the room. This session is not kept.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "menu open",
+   "task": "Leave",
+   "issue": "",
+   "reason": "States the consequence before commitment.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts renderMenu"
+   }
+  },
+  {
+   "id": "menu.reset.desc",
+   "before": null,
+   "target": "Remove the saved session and your settings from this browser.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "menu open",
+   "task": "Remove stored data",
+   "issue": "",
+   "reason": "States the scope before commitment.",
+   "requirements": [
+    "COPY-04"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts renderMenu"
+   }
+  },
+  {
+   "id": "confirm.restart",
+   "before": null,
+   "target": "Start a new session? / This session ends and the room resets. Anything you have not saved is lost. / Cancel / Restart",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "restart confirmation",
+   "task": "Start over",
+   "issue": "",
+   "reason": "Restart discards unsaved progress and sits next to Save.",
+   "requirements": [
+    "INT-04",
+    "COPY-04"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts confirm"
+   }
+  },
+  {
+   "id": "confirm.reset",
+   "before": null,
+   "target": "Delete saved data? / This removes your saved session and your settings from this browser, then starts a new session. You can't undo this. / Cancel / Delete and restart",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "delete confirmation",
+   "task": "Remove stored data",
+   "issue": "",
+   "reason": "Irreversible deletion.",
+   "requirements": [
+    "INT-04",
+    "COPY-04"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts confirm"
+   }
+  },
+  {
+   "id": "settings.llm.endpoint.error",
+   "before": null,
+   "target": "Use a localhost address, such as http://localhost:11434. Other addresses are refused, so the model stays off.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "settings, non-local endpoint",
+   "task": "Point to a local model",
+   "issue": "",
+   "reason": "Explains the silent refusal and how to fix it.",
+   "requirements": [
+    "COPY-06"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts showSettings"
+   }
+  },
+  {
+   "id": "settings.volume.value",
+   "before": null,
+   "target": "{volume}%",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "settings open",
+   "task": "Set volume",
+   "issue": "",
+   "reason": "The slider had no visible value.",
+   "requirements": [
+    "COPY-06"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts showSettings"
+   }
+  },
+  {
+   "id": "end.detail.privacy.saved",
+   "before": null,
+   "target": "Everything it knew came from inside the room. A saved session stays in this browser until you delete it from the pause menu.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "ending shown, save exists",
+   "task": "Understand the outcome",
+   "issue": "",
+   "reason": "Truthful variant when a save exists.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "App.ts showEnd"
+   }
+  },
+  {
+   "id": "left.body.saved",
+   "before": null,
+   "target": "Nothing is running. Your saved session is in this browser.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "left screen, save exists",
+   "task": "Understand the state after leaving",
+   "issue": "",
+   "reason": "Truthful variant when a save exists.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts showLeft"
+   }
+  },
+  {
+   "id": "left.resume",
+   "before": null,
+   "target": "Resume saved session",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "left screen, save exists",
+   "task": "Continue a saved session",
+   "issue": "",
+   "reason": "Explicit choice replacing 'Go back in'.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts showLeft"
+   }
+  },
+  {
+   "id": "left.new.secondary",
+   "before": null,
+   "target": "Start a new session",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "left screen, save exists",
+   "task": "Start fresh",
+   "issue": "",
+   "reason": "Explicit alternative to resuming.",
+   "requirements": [
+    "COPY-05"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "Overlay.ts showLeft"
+   }
+  },
+  {
+   "id": "webgl.body",
+   "before": null,
+   "target": "This browser or device does not support WebGL2, so the room cannot be drawn. A recent version of Chrome, Edge, Firefox or Safari will work. If you already use one, check that hardware acceleration is turned on.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "no WebGL2",
+   "task": "Recover from missing WebGL2",
+   "issue": "",
+   "reason": "Original existed in main.ts outside the overlay inventory; recorded as added recovery step.",
+   "requirements": [
+    "COPY-06"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "main.ts"
+   }
+  },
+  {
+   "id": "canvas.name",
+   "before": null,
+   "target": "An ordinary room. Drag or use the arrow keys to look around. Click an object, or press Enter, to use what is in the centre of the view.",
+   "decision": "add",
+   "channel": "visible text",
+   "locale": "en",
+   "role": "player",
+   "state": "room",
+   "task": "Orient with a screen reader",
+   "issue": "",
+   "reason": "Canvas accessible name; keyboard controls were missing (original: 'An ordinary room. Drag to look around, click objects to use them.').",
+   "requirements": [
+    "A11Y-01"
+   ],
+   "evidence": "src/ui/Overlay.ts, src/app/App.ts, src/main.ts after this change",
+   "presentation": {
+    "location": "App.ts canvas aria-label"
+   }
+  }
+ ],
+ "mode": "fix",
+ "run_id": "wiwy-copy-01",
+ "scope": "All player-facing strings in the DOM overlay (entry, pause menu, settings, privacy, controls, endings card, left screen), the canvas accessible name and the WebGL2 fallback. In-room computer messages (src/narrative/templates.ts) are fiction and out of scope.",
+ "screen": "The Website Is Watching You: DOM overlay",
+ "source": {
+  "file": "copy-before.json",
+  "sha256": "6cf00b802878d79e2d59412b096f3765593437d06137d8948dd38502c4cfe461"
+ },
+ "untested": [
+  "Screen reader speech (only DOM names inspected)",
+  "Long translations (English only)",
+  "Real GPU devices",
+  "Storage-blocked browser path for the save failure message"
+ ],
+ "version": "1.0.0"
+}
