@@ -1,0 +1,583 @@
+{
+ "schema_version": "1.0",
+ "screen": "The Website Is Watching You: DOM overlay",
+ "audience": "player",
+ "locale": "en",
+ "strings": [
+  {
+   "id": "gate.title",
+   "text": "The Website Is Watching You",
+   "task": "Decide whether to start",
+   "state": "gate ready",
+   "location": "Overlay.ts gate h1"
+  },
+  {
+   "id": "gate.intro",
+   "text": "A quiet room that learns how you explore it, and changes the things you are not looking at.",
+   "task": "Decide whether to start",
+   "state": "gate ready",
+   "location": "Overlay.ts gate p"
+  },
+  {
+   "id": "gate.enter",
+   "text": "Enter the room",
+   "task": "Start a session",
+   "state": "gate ready",
+   "location": "Overlay.ts gate button"
+  },
+  {
+   "id": "gate.resume",
+   "text": "Resume saved session",
+   "task": "Continue a saved session",
+   "state": "gate, save exists",
+   "location": "Overlay.ts gate button"
+  },
+  {
+   "id": "gate.privacy",
+   "text": "Privacy",
+   "task": "Check what is observed",
+   "state": "gate",
+   "location": "Overlay.ts gate text button"
+  },
+  {
+   "id": "gate.settings",
+   "text": "Settings",
+   "task": "Adjust comfort before starting",
+   "state": "gate",
+   "location": "Overlay.ts gate text button"
+  },
+  {
+   "id": "gate.loading",
+   "text": "Building the room\u2026",
+   "task": "Wait for the room to build",
+   "state": "gate loading",
+   "location": "App.ts setLoading"
+  },
+  {
+   "id": "room.hint",
+   "text": "Take a look around.",
+   "task": "Orient after entering",
+   "state": "room, new session",
+   "location": "App.ts / Endings.ts showHint"
+  },
+  {
+   "id": "room.menu.name",
+   "text": "Pause menu",
+   "task": "Open the pause menu",
+   "state": "room",
+   "location": "Overlay.ts menu button aria-label"
+  },
+  {
+   "id": "menu.title",
+   "text": "Paused",
+   "task": "Understand the paused state",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu h2"
+  },
+  {
+   "id": "menu.note",
+   "text": "Time in the room is stopped until you resume.",
+   "task": "Understand the paused state",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu p"
+  },
+  {
+   "id": "menu.resume",
+   "text": "Resume",
+   "task": "Return to the room",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.settings",
+   "text": "Settings",
+   "task": "Adjust settings",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.privacy",
+   "text": "Privacy",
+   "task": "Check what is observed",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.save",
+   "text": "Save and leave",
+   "task": "Keep this session for later",
+   "state": "menu open, storage available",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.restart",
+   "text": "Restart",
+   "task": "Start over",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.reset",
+   "text": "Delete saved data",
+   "task": "Remove stored data",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.exit",
+   "text": "Leave without saving",
+   "task": "Leave the room",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.save.failed",
+   "text": "Could not save. This browser is blocking local storage, so the session is still running and nothing was kept.",
+   "task": "Recover from a failed save",
+   "state": "menu open, save failed",
+   "location": "App.ts toast"
+  },
+  {
+   "id": "menu.reset.done",
+   "text": "Saved session and settings deleted. A new session has started.",
+   "task": "Confirm deletion",
+   "state": "after reset (screen reader only)",
+   "location": "App.ts announce"
+  },
+  {
+   "id": "settings.title",
+   "text": "Settings",
+   "task": "Adjust settings",
+   "state": "settings open",
+   "location": "Overlay.ts showSettings"
+  },
+  {
+   "id": "settings.sound",
+   "text": "Sound",
+   "task": "Find sound settings",
+   "state": "settings open",
+   "location": "Overlay.ts showSettings h3"
+  },
+  {
+   "id": "settings.volume",
+   "text": "Volume",
+   "task": "Set volume",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.mute",
+   "text": "Mute",
+   "task": "Mute sound",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.comfort",
+   "text": "Comfort",
+   "task": "Find comfort settings",
+   "state": "settings open",
+   "location": "Overlay.ts h3"
+  },
+  {
+   "id": "settings.rm",
+   "text": "Reduced motion",
+   "task": "Reduce motion",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.rm.help",
+   "text": "Faster camera moves, no sway, fewer moving effects.",
+   "task": "Reduce motion",
+   "state": "settings open",
+   "location": "Overlay.ts small"
+  },
+  {
+   "id": "settings.sudden",
+   "text": "Sudden events",
+   "task": "Avoid startles",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.sudden.help",
+   "text": "Turn off to remove abrupt light and sound events.",
+   "task": "Avoid startles",
+   "state": "settings open",
+   "location": "Overlay.ts small"
+  },
+  {
+   "id": "settings.graphics",
+   "text": "Graphics",
+   "task": "Find graphics settings",
+   "state": "settings open",
+   "location": "Overlay.ts h3"
+  },
+  {
+   "id": "settings.quality",
+   "text": "Quality",
+   "task": "Fix stutter",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.quality.help",
+   "text": "Low turns off depth of field and floating dust. Try it if the room stutters.",
+   "task": "Fix stutter",
+   "state": "settings open",
+   "location": "Overlay.ts small"
+  },
+  {
+   "id": "settings.llm.section",
+   "text": "Local language model",
+   "task": "Find model settings",
+   "state": "settings open",
+   "location": "Overlay.ts h3"
+  },
+  {
+   "id": "settings.llm",
+   "text": "Vary messages with a local model",
+   "task": "Turn on the local model",
+   "state": "settings open",
+   "location": "Overlay.ts label"
+  },
+  {
+   "id": "settings.llm.help",
+   "text": "Off by default. Sends short summaries of in-room events to a model on this computer only. See Privacy.",
+   "task": "Turn on the local model",
+   "state": "settings open",
+   "location": "Overlay.ts small"
+  },
+  {
+   "id": "settings.llm.endpoint",
+   "text": "Endpoint",
+   "task": "Point to a local model",
+   "state": "settings open",
+   "location": "Overlay.ts label",
+   "visibility": "only when the local model toggle is on",
+   "binding": "inline error llmUrl-e via aria-describedby and aria-invalid"
+  },
+  {
+   "id": "settings.llm.model",
+   "text": "Model",
+   "task": "Choose the model",
+   "state": "settings open",
+   "location": "Overlay.ts label",
+   "visibility": "only when the local model toggle is on"
+  },
+  {
+   "id": "panel.back",
+   "text": "Back",
+   "task": "Return to the menu",
+   "state": "panel open from menu",
+   "location": "Overlay.ts backButton"
+  },
+  {
+   "id": "panel.close",
+   "text": "Close",
+   "task": "Close the panel",
+   "state": "panel open from gate",
+   "location": "Overlay.ts backButton"
+  },
+  {
+   "id": "privacy.title",
+   "text": "Privacy",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "Overlay.ts PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.lead",
+   "text": "This is a work of fiction that happens entirely inside this browser tab.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.observes.h",
+   "text": "What the room observes",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.observes.1",
+   "text": "Only what you do inside the 3D room: which objects you click, inspect or move, where the in-room camera points, and where the pointer is over the room.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.observes.2",
+   "text": "These events stay in this tab's memory. Closing the tab or deleting saved data discards them.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.never.h",
+   "text": "What it never touches",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.never.1",
+   "text": "No webcam, microphone, location, contacts or files. The site never asks for those permissions.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.never.2",
+   "text": "No browsing history, other tabs, cookies, fingerprinting or analytics. Nothing is sent to a server.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.never.3",
+   "text": "The computer inside the room is part of the story. It cannot see your real computer.",
+   "task": "Check what is observed",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.saving.h",
+   "text": "Saving",
+   "task": "Check what is stored",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.saving",
+   "text": "A session is stored only when you choose Save and leave, and only in this browser's local storage. Settings are also kept there. Delete saved data in the pause menu removes both.",
+   "task": "Check what is stored",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.llm.h",
+   "text": "Local language model",
+   "task": "Check what is sent",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "privacy.llm",
+   "text": "Off by default. When it is on, a short summary of in-room events (for example \"opened the drawer, 3 minutes ago\") goes to a model server on your own computer (localhost) to vary the wording of messages. Other addresses are refused. Every line is checked against what actually happened before it is shown.",
+   "task": "Check what is sent",
+   "state": "privacy open",
+   "location": "PRIVACY_HTML"
+  },
+  {
+   "id": "end.kicker",
+   "text": "Ending \u00b7 {name}",
+   "task": "Understand the outcome",
+   "state": "ending shown",
+   "location": "App.ts showEnd"
+  },
+  {
+   "id": "end.detail.time",
+   "text": "{minutes} minute(s) in the room. {events} interaction(s).",
+   "task": "Understand the outcome",
+   "state": "ending shown",
+   "location": "Endings.ts finish"
+  },
+  {
+   "id": "end.detail.privacy",
+   "text": "Everything it knew came from inside the room, and it is gone when you close this tab.",
+   "task": "Understand the outcome",
+   "state": "ending shown",
+   "location": "Endings.ts finish",
+   "visibility": "only when no saved session exists",
+   "binding": "App.showEnd reads Persistence.hasSave()"
+  },
+  {
+   "id": "end.restart",
+   "text": "Start again",
+   "task": "Play again",
+   "state": "ending shown",
+   "location": "Overlay.ts showEnd"
+  },
+  {
+   "id": "end.exit",
+   "text": "Leave",
+   "task": "Leave",
+   "state": "ending shown",
+   "location": "Overlay.ts showEnd"
+  },
+  {
+   "id": "left.title",
+   "text": "You left the room.",
+   "task": "Understand the state after leaving",
+   "state": "left screen",
+   "location": "Overlay.ts left"
+  },
+  {
+   "id": "left.body",
+   "text": "Nothing is running, and this session was not saved.",
+   "task": "Understand the state after leaving",
+   "state": "left screen",
+   "location": "Overlay.ts left",
+   "visibility": "only when no saved session exists",
+   "binding": "Overlay.showLeft(hasSave)"
+  },
+  {
+   "id": "left.return",
+   "text": "Start a new session",
+   "task": "Return",
+   "state": "left screen",
+   "location": "Overlay.ts left",
+   "binding": "onReturn(false): always starts a new session"
+  },
+  {
+   "id": "gate.facts.content",
+   "text": "Psychological horror with sudden sounds and light changes. You can turn those off in Settings.",
+   "task": "Decide whether to start",
+   "state": "gate",
+   "location": "Overlay.ts gate"
+  },
+  {
+   "id": "gate.facts.sound",
+   "text": "Best with headphones.",
+   "task": "Decide whether to start",
+   "state": "gate",
+   "location": "Overlay.ts gate"
+  },
+  {
+   "id": "gate.facts.controls",
+   "text": "Drag to look around. Click things to use them. Esc pauses. (Touch: Swipe to look around. Tap things to use them. The pause button is at the top right.)",
+   "task": "Learn the controls",
+   "state": "gate",
+   "location": "Overlay.ts gate"
+  },
+  {
+   "id": "gate.facts.privacy",
+   "text": "Runs in this tab. No camera, microphone or network requests.",
+   "task": "Decide whether to start",
+   "state": "gate",
+   "location": "Overlay.ts gate"
+  },
+  {
+   "id": "gate.controls",
+   "text": "Controls",
+   "task": "Learn the controls",
+   "state": "gate and menu",
+   "location": "Overlay.ts gate"
+  },
+  {
+   "id": "controls.panel",
+   "text": "Controls panel: Look around, Use or inspect, Move the chair, Hold an object, Zoom, Stop inspecting, Pause, each with pointer or touch instructions",
+   "task": "Learn the controls",
+   "state": "controls open",
+   "location": "Overlay.ts controls panel"
+  },
+  {
+   "id": "menu.section",
+   "text": "This session",
+   "task": "Manage the session",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.save.desc",
+   "text": "Keep this session in this browser and continue it later.",
+   "task": "Keep this session",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.restart.desc",
+   "text": "Start a new session. Unsaved progress is lost.",
+   "task": "Start over",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.exit.desc",
+   "text": "Stop the room. This session is not kept.",
+   "task": "Leave",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "menu.reset.desc",
+   "text": "Remove the saved session and your settings from this browser.",
+   "task": "Remove stored data",
+   "state": "menu open",
+   "location": "Overlay.ts renderMenu"
+  },
+  {
+   "id": "confirm.restart",
+   "text": "Start a new session? / This session ends and the room resets. Anything you have not saved is lost. / Cancel / Restart",
+   "task": "Start over",
+   "state": "restart confirmation",
+   "location": "Overlay.ts confirm"
+  },
+  {
+   "id": "confirm.reset",
+   "text": "Delete saved data? / This removes your saved session and your settings from this browser, then starts a new session. You can't undo this. / Cancel / Delete and restart",
+   "task": "Remove stored data",
+   "state": "delete confirmation",
+   "location": "Overlay.ts confirm"
+  },
+  {
+   "id": "settings.llm.endpoint.error",
+   "text": "Use a localhost address, such as http://localhost:11434. Other addresses are refused, so the model stays off.",
+   "task": "Point to a local model",
+   "state": "settings, non-local endpoint",
+   "location": "Overlay.ts showSettings"
+  },
+  {
+   "id": "settings.volume.value",
+   "text": "{volume}%",
+   "task": "Set volume",
+   "state": "settings open",
+   "location": "Overlay.ts showSettings"
+  },
+  {
+   "id": "end.detail.privacy.saved",
+   "text": "Everything it knew came from inside the room. A saved session stays in this browser until you delete it from the pause menu.",
+   "task": "Understand the outcome",
+   "state": "ending shown, save exists",
+   "location": "App.ts showEnd"
+  },
+  {
+   "id": "left.body.saved",
+   "text": "Nothing is running. Your saved session is in this browser.",
+   "task": "Understand the state after leaving",
+   "state": "left screen, save exists",
+   "location": "Overlay.ts showLeft"
+  },
+  {
+   "id": "left.resume",
+   "text": "Resume saved session",
+   "task": "Continue a saved session",
+   "state": "left screen, save exists",
+   "location": "Overlay.ts showLeft"
+  },
+  {
+   "id": "left.new.secondary",
+   "text": "Start a new session",
+   "task": "Start fresh",
+   "state": "left screen, save exists",
+   "location": "Overlay.ts showLeft"
+  },
+  {
+   "id": "webgl.body",
+   "text": "This browser or device does not support WebGL2, so the room cannot be drawn. A recent version of Chrome, Edge, Firefox or Safari will work. If you already use one, check that hardware acceleration is turned on.",
+   "task": "Recover from missing WebGL2",
+   "state": "no WebGL2",
+   "location": "main.ts"
+  },
+  {
+   "id": "canvas.name",
+   "text": "An ordinary room. Drag or use the arrow keys to look around. Click an object, or press Enter, to use what is in the centre of the view.",
+   "task": "Orient with a screen reader",
+   "state": "room",
+   "location": "App.ts canvas aria-label"
+  }
+ ]
+}

@@ -277,9 +277,8 @@ export class Endings {
       reversal: 'It learned how you move.',
     };
     const detail = [
-      `${minutes} minute${minutes === 1 ? '' : 's'} in the room, ${events} things touched.`,
+      `${minutes} minute${minutes === 1 ? '' : 's'} in the room. ${events} interaction${events === 1 ? '' : 's'}.`,
       p.mostInspected ? `You kept returning to the ${PLACEMENTS[p.mostInspected].label.toLowerCase()}.` : '',
-      'Everything it knew came from inside the room, and it is gone when you close this tab.',
     ]
       .filter(Boolean)
       .join(' ');

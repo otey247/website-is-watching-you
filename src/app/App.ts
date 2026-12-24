@@ -247,7 +247,7 @@ export class App {
     this.renderer.toneMappingExposure = 1.0;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = PCFShadowMap;
-    this.renderer.domElement.setAttribute('aria-label', 'An ordinary room. Drag to look around, click objects to use them.');
+    this.renderer.domElement.setAttribute('aria-label', 'An ordinary room. Drag or use the arrow keys to look around. Click an object, or press Enter, to use what is in the centre of the view.');
     this.renderer.domElement.tabIndex = 0;
     parent.appendChild(this.renderer.domElement);
     this.rig = new CameraRig(innerWidth / innerHeight);
@@ -264,7 +264,7 @@ export class App {
         onRestart: () => this.restart(),
         onReset: () => this.resetAll(),
         onExit: () => this.exit(),
-        onReturn: () => void this.enter(Persistence.hasSave() ? Persistence.load() : null),
+        onReturn: (resumeSaved) => void this.enter(resumeSaved && Persistence.hasSave() ? Persistence.load() : null),
         onSettings: (s) => this.applySettings(s),
       },
       this.settings,
@@ -279,7 +279,7 @@ export class App {
   /** Build the room (procedural textures and audio take a moment), then wait at the gate. */
   async boot(): Promise<void> {
     this.setEnterEnabled(false);
-    this.overlay.setLoading('Preparing the room…');
+    this.overlay.setLoading('Building the room…');
     await nextFrame();
     RectAreaLightUniformsLib.init();
     const high = this.settings.quality === 'high';
@@ -316,6 +316,7 @@ export class App {
     this.ready = true;
     this.overlay.setLoading('');
     this.setEnterEnabled(true);
+    this.overlay.focusEnter();
   }
 
   private newSeed(): number {
@@ -376,7 +377,7 @@ export class App {
     this.overlay.setSettings(this.settings);
     Persistence.clearAll();
     this.restart();
-    this.overlay.announce('Session data and settings were cleared.');
+    this.overlay.announce('Saved session and settings deleted. A new session has started.');
   }
 
   private saveAndLeave(): void {
@@ -384,7 +385,7 @@ export class App {
     if (!s) return;
     const ok = Persistence.save({ ...s.core.snapshot() });
     if (!ok) {
-      this.overlay.toast('This browser is not allowing local storage, so the session could not be saved.');
+      this.overlay.toast('Could not save. This browser is blocking local storage, so the session is still running and nothing was kept.');
       return;
     }
     this.overlay.closeMenu();
@@ -401,14 +402,17 @@ export class App {
     this.audio.suspend();
     this.overlay.hideHint();
     this.overlay.hideEnd();
-    this.overlay.showLeft();
+    this.overlay.showLeft(Persistence.hasSave());
   }
 
   showEnd(ending: EndingId, title: string, body: string): void {
     const names: Record<EndingId, string> = { acknowledgment: 'Acknowledgment', refusal: 'Refusal', reversal: 'Reversal' };
     this.locked = true;
     this.overlay.hideHint();
-    this.overlay.showEnd(`Ending · ${names[ending]}`, title, body, () => this.restart(), () => this.exit());
+    const note = Persistence.hasSave()
+      ? 'Everything it knew came from inside the room. A saved session stays in this browser until you delete it from the pause menu.'
+      : 'Everything it knew came from inside the room, and it is gone when you close this tab.';
+    this.overlay.showEnd(`Ending · ${names[ending]}`, title, body, note, () => this.restart(), () => this.exit());
   }
 
   // ——— Settings ———

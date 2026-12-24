@@ -12,6 +12,12 @@ test('1. starting and exploring the room', async ({ page }) => {
   await shot(page, '01-privacy');
   await page.getByRole('button', { name: 'Close' }).click();
 
+  // Controls are listed before entering too, and Escape closes the panel.
+  await page.getByRole('button', { name: 'Controls' }).click();
+  await expect(page.getByRole('heading', { name: 'Controls' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('heading', { name: 'Controls' })).toBeHidden();
+
   await enter(page);
   await settle(page, 1800);
   let s = await state(page);

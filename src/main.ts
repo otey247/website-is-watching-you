@@ -18,7 +18,7 @@ function webgl2Available(): boolean {
 const root = document.getElementById('app')!;
 
 if (!webgl2Available()) {
-  root.innerHTML = `<div class="left-screen open"><div class="gate-inner"><h1 class="wordmark">This room needs WebGL2.</h1><p>Your browser or device does not support WebGL2, so the room cannot be drawn. A recent version of Chrome, Edge, Firefox or Safari will work.</p></div></div>`;
+  root.innerHTML = `<div class="left-screen open"><div class="gate-inner"><h1 class="wordmark">This room needs WebGL2.</h1><p class="gate-lede">This browser or device does not support WebGL2, so the room cannot be drawn. A recent version of Chrome, Edge, Firefox or Safari will work. If you already use one, check that hardware acceleration is turned on.</p></div></div>`;
 } else {
   const app = new App(root, {
     seed: seedParam !== null ? (/^\d+$/.test(seedParam) ? Number(seedParam) : seedFromString(seedParam)) : test ? 1 : null,

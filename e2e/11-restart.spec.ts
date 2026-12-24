@@ -41,6 +41,7 @@ test('11. pausing, saving, restarting and resetting the session', async ({ page 
   await page.getByRole('button', { name: 'Pause menu' }).click();
   await page.getByRole('button', { name: 'Save and leave' }).click();
   await expect(page.getByRole('heading', { name: 'You left the room.' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Resume saved session' })).toBeVisible();
   await shot(page, '11-left');
   expect(await page.evaluate(() => !!localStorage.getItem('wiwy.session.v1'))).toBe(true);
   await page.reload();
@@ -54,6 +55,10 @@ test('11. pausing, saving, restarting and resetting the session', async ({ page 
   // Restart begins a fresh session.
   await page.getByRole('button', { name: 'Pause menu' }).click();
   await page.getByRole('button', { name: 'Restart' }).click();
+  // Restarting discards unsaved progress, so it asks first.
+  await expect(page.getByRole('heading', { name: 'Start a new session?' })).toBeVisible();
+  await shot(page, '11-restart-confirm');
+  await page.getByRole('button', { name: 'Restart' }).click();
   await settle(page, 1200);
   let s = await state(page);
   expect(s.interactions).toBe(0);
@@ -64,16 +69,19 @@ test('11. pausing, saving, restarting and resetting the session', async ({ page 
 
   // Reset removes everything stored locally.
   await page.getByRole('button', { name: 'Pause menu' }).click();
-  await page.getByRole('button', { name: 'Reset session data' }).click();
+  await page.getByRole('button', { name: 'Delete saved data' }).click();
+  await expect(page.getByRole('heading', { name: 'Delete saved data?' })).toBeVisible();
+  await page.getByRole('button', { name: 'Delete and restart' }).click();
   await settle(page, 1200);
   expect(await page.evaluate(() => [localStorage.getItem('wiwy.session.v1'), localStorage.getItem('wiwy.settings.v1')])).toEqual([null, null]);
   s = await state(page);
   expect(s.interactions).toBe(0);
 
-  // Exit is always available.
+  // Leaving is always available, and the screen says nothing was kept.
   await page.getByRole('button', { name: 'Pause menu' }).click();
-  await page.getByRole('button', { name: 'Exit' }).click();
+  await page.getByRole('button', { name: 'Leave without saving' }).click();
   await expect(page.getByRole('heading', { name: 'You left the room.' })).toBeVisible();
+  await expect(page.getByText('this session was not saved')).toBeVisible();
   expect((await state(page)).paused).toBe(true);
   await expectNoErrors(page);
 });
